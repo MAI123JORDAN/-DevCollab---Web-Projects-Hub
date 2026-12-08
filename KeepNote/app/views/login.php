@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,15 +26,19 @@
             <h1 class="auth-card__title">Welcome back</h1>
             <p class="auth-card__subtitle">Log in to see your notes.</p>
 
-            <!--
-                Message area for future error and or success messages.
-                Later, PHP will print messages here, for example:
-                <p class="message message--error">Incorrect email or password.</p>
-            -->
+            <!-- Display Log in Error Message -->
+            <?php
+                if (!empty($_SESSION['error'])) {
+                    echo 
+                        '<div
+                            style="color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 10px; margin-bottom: 15px; border-radius: 4px;">' . $_SESSION['error'] . 
+                        '</div>';
+                    unset($_SESSION['error']); // Clear error after showing it once
+                }
+            ?>
             <div id="form-messages" class="form-messages" aria-live="polite"></div>
 
-            <!-- TODO: the form action will be connected to the backend later thatis action = "../controllers/loginController.php" -->
-            <form id="login-form" class="auth-form" action="index.php?page=login" method="post">
+            <form id="login-form" class="auth-form" action="../controllers/loginController.php" method="POST">
 
                 <div class="form-group">
                     <label for="email" class="form-label">Email address</label>
@@ -71,7 +78,7 @@
             <p class="auth-switch">
                 Don't have an account?
                 <!-- I could still use a simple link like 'signup.php' but let's make this look professional-->
-                <a href="index.php?page=signup">Create one</a>
+                <a href="signup.php">Create one</a>
             </p>
         </section>
 

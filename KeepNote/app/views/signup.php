@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,14 +26,19 @@
             <h1 class="auth-card__title">Welcome to KeepNote</h1>
             <p class="auth-card__subtitle">Create an account to start keeping your notes.</p>
 
-            <!--
-                Error Message section
-                <p class="message message--error">This email is already registered.</p>
-            -->
+            <!-- Display Sign Un Error Message -->
+            <?php
+                if (!empty($_SESSION['error'])) {
+                    echo 
+                        '<div
+                            style="color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 10px; margin-bottom: 15px; border-radius: 4px;">' . $_SESSION['error'] . 
+                        '</div>';
+                    unset($_SESSION['error']); // Clear error after showing it once
+                }
+            ?>
             <div id="form-messages" class="form-messages" aria-live="polite"></div>
 
-            <!-- TODO: action to be added later -->
-            <form id="signup-form" class="auth-form" action="index.php?page=signup" method="post">
+            <form action="../controllers/signupController.php" id="signup-form" class="auth-form"   method="POST" >
 
                 <div class="form-group">
                     <label for="full-name" class="form-label">Full name</label>
@@ -96,12 +104,12 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn--primary">Create account</button>
+                <button name="submit" type="submit" class="btn btn--primary">Create account</button>
             </form>
 
             <p class="auth-switch">
                 Already have an account?
-                <a href="index.php?page=login">Log in</a>
+                <a href="login.php">Log in</a>
             </p>
         </section>
 
