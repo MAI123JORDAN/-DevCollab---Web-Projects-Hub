@@ -1,0 +1,301 @@
+
+/* ==========================================================================
+1. VARIABLES
+Design values defined once here, reused throughout the application.
+========================================================================== */
+:root {
+    /* Colors */
+    --color-background: #f5f6fa;
+    --color-surface: #ffffff;
+    --color-text: #1f2933;
+    --color-text-muted: #5f6b7a;
+    --color-border: #d9dde6;
+
+    --color-primary: #4f46e5;
+    --color-primary-hover: #4338ca;
+    --color-primary-soft: #eef2ff;
+
+    --color-error: #b42318;
+    --color-error-bg: #fef3f2;
+    --color-error-border: #fecdca;
+
+    --color-success: #067647;
+    --color-success-bg: #ecfdf3;
+    --color-success-border: #abefc6;
+
+    /* Typography */
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.75rem;
+
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+
+    /* Rounded corners */
+    --radius-md: 8px;
+    --radius-lg: 16px;
+
+    /* Shadows */
+    --shadow-card: 0 4px 16px rgba(31, 41, 51, 0.08);
+}
+
+/* ==========================================================================
+2. RESET
+Removes browser defaults that would make our layout unpredictable.
+========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+/* ADDED: Ensure images and other media do not overflow their containers. */
+img,
+picture,
+video,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+/* ==========================================================================
+3. BODY AND TYPOGRAPHY
+Default text appearance for the whole application.
+========================================================================== */
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+h1 {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+/* ==========================================================================
+4. LINKS
+========================================================================== */
+a {
+    color: var(--color-primary);
+    text-underline-offset: 0.2em;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+5. BUTTONS
+Base button (.btn) and primary button (.btn--primary).
+========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+
+    min-height: 2.75rem;
+    padding: 0.75rem var(--space-lg);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-primary-hover);
+    color: var(--color-surface);
+}
+
+/* ADDED: Small feedback when the button is pressed. */
+.btn--primary:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+/* ADDED: Keyboard accessibility for buttons. */
+.btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* ADDED: Disabled button appearance for future form processing. */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+6. FORM ELEMENTS
+Field groups, labels, text inputs and helper text.
+========================================================================== */
+.form-group {
+    margin-bottom: var(--space-md);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--space-xs);
+
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.form-input {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+
+    padding: 0.75rem var(--space-md);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    line-height: 1.4;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+/* ADDED: Improve the appearance of placeholder text. */
+.form-input::placeholder {
+    color: #9aa3b2;
+    opacity: 1;
+}
+
+/* ADDED: Clear keyboard focus indication. */
+.form-input:focus-visible {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ADDED: Appearance for disabled form fields. */
+.form-input:disabled {
+    background-color: #f1f2f5;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* ADDED: Invalid field appearance when PHP or JavaScript sets aria-invalid. */
+.form-input[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+/* ADDED: Focus indication for invalid fields. */
+.form-input[aria-invalid="true"]:focus-visible {
+    box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
+}
+
+.form-hint {
+    margin-top: var(--space-xs);
+
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+7. FORM FEEDBACK MESSAGES
+Reusable success and error messages for forms.
+========================================================================== */
+
+/* ADDED: Hide the message container when it contains no messages. */
+.form-messages:empty {
+    display: none;
+}
+
+/* ADDED: Space messages from the form fields. */
+.form-messages:not(:empty) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+/* ADDED: Base message styling. */
+.message {
+    padding: 0.75rem var(--space-md);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+/* ADDED: Error messages. */
+.message--error {
+    color: var(--color-error);
+    background-color: var(--color-error-bg);
+    border-color: var(--color-error-border);
+}
+
+/* ADDED: Success messages. */
+.message--success {
+    color: var(--color-success);
+    background-color: var(--color-success-bg);
+    border-color: var(--color-success-border);
+}
+
+/* ==========================================================================
+8. REDUCED MOTION
+Respect users who prefer fewer animations.
+========================================================================== */
+
+/* ADDED: Accessibility improvement. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

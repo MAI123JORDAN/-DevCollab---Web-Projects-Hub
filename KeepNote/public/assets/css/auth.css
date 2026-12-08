@@ -1,0 +1,235 @@
+
+/* ==========================================================================
+KeepNote – Authentication Pages
+Login and signup page-specific styling.
+
+This stylesheet is loaded after style.css, so it can override
+or extend the global styles when necessary.
+========================================================================== */
+
+
+/* ==========================================================================
+1. MAIN PAGE LAYOUT
+Centers the authentication content on the screen.
+========================================================================== */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: clamp(var(--space-md), 4vw, var(--space-xl));
+}
+
+.auth-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+
+    width: 100%;
+    max-width: 420px;
+}
+
+
+/* ==========================================================================
+2. BRANDING
+KeepNote name and tagline above the authentication card.
+========================================================================== */
+.auth-brand {
+    text-align: center;
+}
+
+/* ADDED: Styling for the KeepNote brand name. */
+.auth-brand__name {
+    display: inline-block;
+
+    color: var(--color-text);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.auth-brand__name:hover {
+    color: var(--color-primary);
+}
+
+/* ADDED: Styling for the brand tagline. */
+.auth-brand__tagline {
+    margin-top: var(--space-xs);
+
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+
+/* ==========================================================================
+3. AUTHENTICATION CARD
+The white rounded box containing the heading and form.
+========================================================================== */
+.auth-card {
+    width: 100%;
+
+    padding: var(--space-xl);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
+}
+
+.auth-card__title,
+.auth-card__subtitle {
+    text-align: center;
+}
+
+.auth-card__title {
+    margin-bottom: var(--space-sm);
+}
+
+.auth-card__subtitle {
+    margin-bottom: var(--space-lg);
+
+    color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+4. AUTHENTICATION FORM
+Form spacing and full-width submit button.
+========================================================================== */
+.auth-form {
+    margin-bottom: var(--space-lg);
+}
+
+/* Make the submit button occupy the full available width. */
+.auth-form .btn {
+    width: 100%;
+}
+
+
+/* ==========================================================================
+5. PASSWORD FIELD
+Positions the Show/Hide password button inside the input field.
+========================================================================== */
+
+/* ADDED: Provides a positioning context for the toggle button. */
+.password-field {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+}
+
+/* ADDED: Reserves space so the text does not overlap the toggle. */
+.password-field .form-input {
+    padding-right: 4.5rem;
+}
+
+/* ADDED: Password visibility toggle button. */
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.6rem;
+
+    transform: translateY(-50%);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.35rem 0.45rem;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: transparent;
+    color: var(--color-primary);
+
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* ADDED: Hover feedback. */
+.password-toggle:hover {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary-hover);
+}
+
+/* ADDED: Keyboard accessibility for the toggle. */
+.password-toggle:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+6. LOGIN / SIGNUP SWITCH
+Text and link at the bottom of the authentication card.
+========================================================================== */
+
+/* ADDED: Center the account-switching text. */
+.auth-switch {
+    text-align: center;
+
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* ADDED: Make the navigation links more noticeable. */
+.auth-switch a {
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+7. MOBILE RESPONSIVENESS
+Adjustments for smaller screens.
+Keep this section near the end of the file.
+========================================================================== */
+@media (max-width: 480px) {
+
+    .auth-container {
+        gap: var(--space-md);
+    }
+
+    .auth-card {
+        padding: var(--space-lg);
+    }
+
+    .auth-card__title {
+        font-size: 1.5rem;
+    }
+
+    .auth-brand__name {
+        font-size: 1.35rem;
+    }
+}
+
+/* ADDED: Extra padding adjustments for very narrow screens. */
+@media (max-width: 360px) {
+
+    .auth-card {
+        padding: var(--space-md);
+    }
+
+    .auth-card__title {
+        font-size: 1.4rem;
+    }
+}
