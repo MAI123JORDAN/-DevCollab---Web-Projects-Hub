@@ -43,3 +43,10 @@ CREATE TABLE notes (
 
     INDEX idx_notes_user_created (user_id, created_at)
 ) ENGINE=InnoDB;
+
+-- Update database note table
+USE keepnote_db;
+
+ALTER TABLE notes
+ADD COLUMN archived_at DATETIME NULL DEFAULT NULL
+AFTER updated_at;
